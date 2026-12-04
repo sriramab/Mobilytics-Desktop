@@ -1,3 +1,6 @@
+## 2.19.0
+- EV prediction map loader
+
 ## 2.18.0
 - Transitline Load Viewer 
 
