@@ -1,0 +1,9 @@
+{
+  "_help": "Holiday effects for Mobilytics Desktop. The yearly calendar is built into the app; this file only changes it. enabled=false turns all effects off. snowSeconds = how long falling or moving pieces run after start (0 = whole session). disable = ids of built-in occasions to skip: diwali, christmas, sinterklaas, newyear, easter, birthday, kingsday, liberation. dates.diwali adds or corrects Lakshmi Puja dates by year. events = your own occasions: id, from, till (YYYY-MM-DD, or MM-DD to repeat every year), greeting, effects (snow, lights, fireworks, sparkle, confetti, balloons, bunting, ribbon, eggs, hats, drops, toran, diyas), colors (list of #hex), tone (green, orange, gold, red, blue, brown), priority (day or badge).",
+  "enabled": true,
+  "snowSeconds": 60,
+  "flakeColor": "#7fb8e0",
+  "disable": [],
+  "dates": { "diwali": {} },
+  "events": []
+}
