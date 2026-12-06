@@ -14,3 +14,4 @@ The banner shows the two newest notices that are valid today; "Read more" opens 
 
 | Valid from | Valid till | Notice | Details |
 |---|---|---|---|
+| 2026-12-06 | 2026-12-07 |Documentation moved | Documentation moved to public repo |
