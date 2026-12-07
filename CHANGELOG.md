@@ -1,3 +1,6 @@
+## 2.20.0
+- UI Calendar Events
+
 ## 2.19.0
 - EV prediction map loader
 
