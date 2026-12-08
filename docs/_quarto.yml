@@ -1,0 +1,75 @@
+project:
+  type: book
+  output-dir: _site
+
+# ── Words on the PDF covers and the contributors page ─────────────────────
+# Edit these freely. The layout lives in cover.typ; the colour in _brand.yml.
+
+book:
+  title: "Mobilytics Desktop"
+  subtitle: "User manual"
+  author: "Srirama Bhamidipati"
+  output-file: "Mobilytics-Desktop-User-Manual"
+  search: true
+  downloads: [pdf]
+  repo-url: https://github.com/sriramab/Mobilytics-Desktop
+  page-navigation: true
+  sidebar:
+    style: floating
+  page-footer:
+    left: "Mobilytics Desktop user manual"
+
+  # One line per tool page. The order here is the order in the sidebar and the PDF.
+  # Name each tool page after the tool's id in tools.js, e.g. tools/stag2.qmd.
+  chapters:
+    - index.qmd
+    - part: "Tools"
+      chapters:
+        - tools/example-tool.qmd
+
+# Author line on the front cover
+cover-author: "Srirama Bhamidipati & Contributors"
+
+# Stop names on the front cover: the upper line is Den Haag, the lower line Rotterdam.
+# Any number of names works; a name with "Centraal" gets a larger interchange circle.
+cover:
+  stops-north: ["Den Haag HS", "Spui", "Den Haag Centraal", "Laan van NOI"]
+  stops-south: ["Wilhelminaplein", "Leuvehaven", "Beurs", "Rotterdam Centraal"]
+
+# Page 2 of the PDF. Add one entry per person.
+contributors-intro: "The people who wrote, tested and reviewed this manual and the tools it describes."
+contributors:
+  - name: "Srirama Bhamidipati"
+    role: "Author and maintainer"
+    affiliation: "Mobilytics"
+
+# Back cover
+back-cover:
+  about: "A suite of desktop tools for transport planners working with OmniTRANS outputs, OD matrices, zone data and public transport networks. Each tool has its own chapter in this manual, written in planner language."
+  online: "sriramab.github.io/Mobilytics-Desktop"
+  disclaimer: "Results depend on the model data you load. Check outputs before using them in decisions."
+  copyright: "© 2026 Mobilytics"
+
+# Filled in by the build (GitHub Actions); these are only the values for a local preview.
+# app-version: "2.19.0"   app-major: "2"   app-id: "a1b2c3d"   doc-id: "e4f5g6h"   built: "7 December 2026"
+app-version: "latest"
+doc-id: "local"
+built: "local preview"
+
+format:
+  html:
+    theme: [cosmo, brand, styles.scss]   # light only, no dark mode
+    toc: true
+    toc-location: right
+    toc-depth: 3
+    toc-title: "On this page"
+    number-sections: false
+    smooth-scroll: true
+    anchor-sections: true
+  typst:
+    papersize: a4
+    toc: true
+    section-numbering: "1.1"
+    font-paths: [fonts]
+    template-partials:
+      - typst-show.typ

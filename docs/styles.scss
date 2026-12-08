@@ -1,0 +1,46 @@
+/*-- scss:defaults --*/
+
+// $primary comes from _brand.yml. Everything below is worked out from it,
+// so changing the brand colour there restyles these too.
+$font-size-root: 16px;
+
+/*-- scss:rules --*/
+
+// Inline code in a dark shade of the brand colour
+p code:not(.sourceCode), li code:not(.sourceCode) {
+  color: shade-color($primary, 35%);
+}
+
+// "Written for tool version" chip at the top of each tool page
+.tool-version {
+  display: inline-block;
+  margin: 0 0 1rem;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  color: shade-color($primary, 20%);
+  background: tint-color($primary, 86%);
+  border: 1px solid tint-color($primary, 70%);
+}
+
+// Active chapter in the left sidebar
+.sidebar-item .active,
+.sidebar nav[role="doc-toc"] ul > li > a.active {
+  color: $primary !important;
+  font-weight: 500;
+}
+
+// Right-hand "On this page": a green bar beside the section you're reading
+#TOC .nav-link.active,
+#quarto-margin-sidebar .nav-link.active {
+  color: $primary;
+  border-left-color: $primary;
+}
+
+// Callouts in planner language: tips in brand green
+div.callout-tip.callout {
+  border-left-color: $primary;
+}
+div.callout-tip.callout-style-default > .callout-header {
+  background-color: tint-color($primary, 90%);
+}

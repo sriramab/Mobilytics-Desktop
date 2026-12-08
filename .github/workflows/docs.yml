@@ -1,0 +1,125 @@
+name: Docs
+
+# Renders docs/ with Quarto and publishes it to GitHub Pages (gh-pages branch):
+#   push to docs/** on main  -> /latest/          (doc fixes go live in minutes, no app release)
+#   release published        -> /v<version>/      (frozen copy matching that release)
+#                               + the docs PDF attached to the release
+# Site: https://sriramab.github.io/Mobilytics-Desktop/
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "docs/**"
+      - ".github/workflows/docs.yml"
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: docs-pages
+  cancel-in-progress: false
+
+jobs:
+  docs:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out
+        uses: actions/checkout@v4
+
+      - name: Work out where to publish
+        id: target
+        env:
+          EVENT: ${{ github.event_name }}
+          TAG: ${{ github.event.release.tag_name }}
+          RELEASE_NAME: ${{ github.event.release.name }}
+        run: |
+          # Values printed on the PDF covers
+          echo "doc_id=${GITHUB_SHA::7}" >> "$GITHUB_OUTPUT"
+          echo "built=$(date -u '+%-d %B %Y')" >> "$GITHUB_OUTPUT"
+          if [ "$EVENT" = "release" ]; then
+            ver="${TAG##*-}"                 # transport-v2.19.0 -> v2.19.0
+            case "$ver" in v*) ;; *) ver="v$ver" ;; esac
+            major="${ver#v}"; major="${major%%.*}"
+            # the release title ends in "(abc1234) Windows": that is the App-id
+            app_id="$(printf '%s' "$RELEASE_NAME" | sed -n 's/.*(\([0-9a-f]\{7,\}\)).*/\1/p')"
+            echo "dest=$ver" >> "$GITHUB_OUTPUT"
+            echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+            echo "app_version=$ver" >> "$GITHUB_OUTPUT"
+            echo "app_major=$major" >> "$GITHUB_OUTPUT"
+            echo "app_id=${app_id:--}" >> "$GITHUB_OUTPUT"
+          else
+            echo "dest=latest" >> "$GITHUB_OUTPUT"
+            echo "app_version=latest" >> "$GITHUB_OUTPUT"
+            echo "app_id=-" >> "$GITHUB_OUTPUT"
+          fi
+          if [ -f docs/_quarto.yml ]; then
+            echo "has_docs=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "No docs/_quarto.yml at this commit, nothing to publish."
+            echo "has_docs=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Set up Quarto
+        if: steps.target.outputs.has_docs == 'true'
+        uses: quarto-dev/quarto-actions/setup@v2
+        with:
+          version: 1.9.36
+
+      - name: Render site and PDF
+        if: steps.target.outputs.has_docs == 'true'
+        working-directory: docs
+        env:
+          APP_VERSION: ${{ steps.target.outputs.app_version }}
+          APP_MAJOR: ${{ steps.target.outputs.app_major }}
+          APP_ID: ${{ steps.target.outputs.app_id }}
+          DOC_ID: ${{ steps.target.outputs.doc_id }}
+          BUILT: ${{ steps.target.outputs.built }}
+        run: |
+          args=(-M "app-version:$APP_VERSION" -M "app-id:$APP_ID" -M "doc-id:$DOC_ID" -M "built:$BUILT")
+          if [ -n "$APP_MAJOR" ]; then args+=(-M "app-major:$APP_MAJOR"); fi
+          quarto render "${args[@]}"
+
+      - name: Write docs-index.json
+        if: steps.target.outputs.has_docs == 'true'
+        run: python3 docs/_scripts/build-docs-index.py docs docs/_site/docs-index.json "${{ steps.target.outputs.dest }}"
+
+      - name: Publish to gh-pages
+        if: steps.target.outputs.has_docs == 'true'
+        env:
+          DEST: ${{ steps.target.outputs.dest }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git ls-remote --exit-code --heads origin gh-pages >/dev/null; then
+            git fetch --depth 1 origin gh-pages
+            git worktree add pages FETCH_HEAD
+            git -C pages checkout -B gh-pages
+          else
+            git worktree add --detach pages
+            git -C pages checkout --orphan gh-pages
+            git -C pages rm -rf --quiet .
+          fi
+          rm -rf "pages/$DEST"
+          cp -r docs/_site "pages/$DEST"
+          touch pages/.nojekyll
+          if [ ! -f pages/index.html ]; then
+            printf '<!DOCTYPE html><meta charset="utf-8"><meta http-equiv="refresh" content="0; url=latest/"><title>Mobilytics Desktop docs</title><a href="latest/">Mobilytics Desktop docs</a>\n' > pages/index.html
+          fi
+          cd pages
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No changes to publish."
+          else
+            git commit -m "Docs: publish $DEST from ${GITHUB_SHA::7}"
+            git push origin gh-pages
+          fi
+
+      - name: Attach PDF to the release
+        if: steps.target.outputs.has_docs == 'true' && github.event_name == 'release'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload "${{ steps.target.outputs.tag }}" docs/_site/Mobilytics-Desktop-User-Manual.pdf --clobber

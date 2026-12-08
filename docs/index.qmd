@@ -1,0 +1,22 @@
+---
+title: "Welcome"
+---
+
+This is the documentation for the tools in **Mobilytics Desktop**. Each tool has its own chapter in the menu on the left.
+
+## How to use these pages
+
+- **Pick a tool** from the menu on the left. You can also open a tool's page straight from the app with the **Help** button on its tile.
+- **On this page** on the right lists the sections of the page you're reading and follows you as you scroll.
+- **Search** with the magnifying glass at the top left.
+- **Download** all the documentation as one PDF with the PDF icon under the title.
+
+## Which version am I reading?
+
+The pages at `/latest/` always show the newest documentation. Each app release also keeps a copy of the documentation as it was on that day, at `/v2.19.0/` and so on. The app opens the copy that matches your version.
+
+Every tool page shows which tool version it was written for. If the tool has changed since then, the app tells you so in the documentation window.
+
+## Questions or mistakes
+
+If something in these pages is unclear or out of date, let the person who gave you Mobilytics Desktop know.

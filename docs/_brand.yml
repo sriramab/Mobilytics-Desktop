@@ -1,0 +1,7 @@
+# Mobilytics brand for the documentation site and PDF.
+# Change the one colour below and the whole docs site and PDF follow:
+# links, the active chapter, the "On this page" highlight, buttons and headings.
+# Keep it in step with --brand in the app's renderer/theme.css.
+
+color:
+  primary: "#397f06"

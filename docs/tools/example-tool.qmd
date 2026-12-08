@@ -1,0 +1,49 @@
+---
+# Example page: rename or replace it with your first real tool page,
+# and update the chapters list in docs/_quarto.yml to match.
+title: "Example tool"
+tool_id: example-tool
+tool_version: 2.19.0
+---
+
+::: {.content-visible when-format="html"}
+[Written for tool version {{< meta tool_version >}}]{.tool-version}
+:::
+
+This page shows what a finished tool page looks like. Replace it with your first real tool, starting from `tools/_template.qmd`.
+
+## What you need
+
+- An OD matrix exported from OmniTRANS, as a semicolon-separated CSV.
+- Optionally, a zone grouping file to sum zones into areas.
+
+## Loading your data
+
+1. Open the tool from the menu.
+2. Drop the CSV on the window, or click **Open**.
+3. Check the file summary at the top: number of zones and the matrix total.
+
+::: {.callout-tip}
+You can drop several files at once to compare scenarios side by side.
+:::
+
+### Zone groups
+
+Load a grouping file to see totals per area instead of per zone. Zones missing from the file go into group 9999.
+
+## Reading the results
+
+The **Totals** tab shows productions, attractions and intrazonal trips per zone or group. The **Compare** tab shows the difference between two files, with the GEH value for each cell.
+
+## Exporting
+
+Click **Export** to save the current table as an Excel file. The cover sheet records which files and settings you used.
+
+## Common questions
+
+**Why don't my totals match OmniTRANS?**
+: Check that the right time period is selected. The tool shows one period at a time.
+
+::: {.callout-warning}
+Percentages and differences are recalculated after grouping, never summed. Don't add them up by hand in Excel.
+:::

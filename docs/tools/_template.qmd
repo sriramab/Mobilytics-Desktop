@@ -1,0 +1,53 @@
+---
+# HOW TO START A NEW TOOL PAGE
+# 1. Copy this file to docs/tools/<tool-id>.qmd (files starting with _ are never published).
+# 2. Fill in the three lines below.
+#    tool_id      = the tool's id in renderer-data/tools.js, so the app can find this page
+#    tool_version = the tool version you're writing for (shown on the tile, for example 2.12.6)
+# 3. Add the file to the chapters list in docs/_quarto.yml.
+# When you update the page for a newer tool, bump tool_version and the app's
+# "this tool has changed since these docs" note disappears.
+title: "Tool name"
+tool_id: tool-id
+tool_version: 0.0.0
+---
+
+::: {.content-visible when-format="html"}
+[Written for tool version {{< meta tool_version >}}]{.tool-version}
+:::
+
+One or two sentences: what this tool is for, and when a planner would use it.
+
+## What you need
+
+- The input files, and where they usually come from (for example, an OmniTRANS export).
+
+## Loading your data
+
+Step by step, in the order the planner does it.
+
+1. Open the tool from the menu.
+2. Drop the file on the window, or click **Open**.
+
+::: {.callout-tip}
+A shortcut or habit that saves time.
+:::
+
+## Reading the results
+
+Explain each tab, table or map, and what the numbers mean.
+
+![Caption for the screenshot](images/tool-id-results.png){width=100%}
+
+## Exporting
+
+What can be saved, and in which format.
+
+## Common questions
+
+**Why is a value empty?**
+: Answer in one or two sentences.
+
+::: {.callout-warning}
+Anything that can lead to a wrong result if it's missed.
+:::
