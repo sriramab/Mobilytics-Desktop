@@ -1,0 +1,108 @@
+[
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Mobilytics Desktop",
+    "section": "",
+    "text": "How to use these pages\nThis is the documentation for the tools in Mobilytics Desktop. Each tool has its own chapter in the menu on the left.",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Welcome</span>"
+    ]
+  },
+  {
+    "objectID": "index.html#how-to-use-these-pages",
+    "href": "index.html#how-to-use-these-pages",
+    "title": "Mobilytics Desktop",
+    "section": "",
+    "text": "Pick a tool from the menu on the left. You can also open a tool’s page straight from the app with the Help button on its tile.\nOn this page on the right lists the sections of the page you’re reading and follows you as you scroll.\nSearch with the magnifying glass at the top left.\nDownload all the documentation as one PDF with the PDF icon under the title.",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Welcome</span>"
+    ]
+  },
+  {
+    "objectID": "index.html#which-version-am-i-reading",
+    "href": "index.html#which-version-am-i-reading",
+    "title": "Mobilytics Desktop",
+    "section": "Which version am I reading?",
+    "text": "Which version am I reading?\nThe pages at /latest/ always show the newest documentation. Each app release also keeps a copy of the documentation as it was on that day, at /v2.19.0/ and so on. The app opens the copy that matches your version.\nEvery tool page shows which tool version it was written for. If the tool has changed since then, the app tells you so in the documentation window.",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Welcome</span>"
+    ]
+  },
+  {
+    "objectID": "index.html#questions-or-mistakes",
+    "href": "index.html#questions-or-mistakes",
+    "title": "Mobilytics Desktop",
+    "section": "Questions or mistakes",
+    "text": "Questions or mistakes\nIf something in these pages is unclear or out of date, let the person who gave you Mobilytics Desktop know.",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Welcome</span>"
+    ]
+  },
+  {
+    "objectID": "tools/example-tool.html",
+    "href": "tools/example-tool.html",
+    "title": "Example tool",
+    "section": "",
+    "text": "What you need\nWritten for tool version 2.19.0\nThis page shows what a finished tool page looks like. Replace it with your first real tool, starting from tools/_template.qmd.",
+    "crumbs": [
+      "Tools",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Example tool</span>"
+    ]
+  },
+  {
+    "objectID": "tools/example-tool.html#what-you-need",
+    "href": "tools/example-tool.html#what-you-need",
+    "title": "Example tool",
+    "section": "",
+    "text": "An OD matrix exported from OmniTRANS, as a semicolon-separated CSV.\nOptionally, a zone grouping file to sum zones into areas.",
+    "crumbs": [
+      "Tools",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Example tool</span>"
+    ]
+  },
+  {
+    "objectID": "tools/example-tool.html#loading-your-data",
+    "href": "tools/example-tool.html#loading-your-data",
+    "title": "Example tool",
+    "section": "Loading your data",
+    "text": "Loading your data\n\nOpen the tool from the menu.\nDrop the CSV on the window, or click Open.\nCheck the file summary at the top: number of zones and the matrix total.\n\n\n\n\n\n\n\nTip\n\n\n\nYou can drop several files at once to compare scenarios side by side.\n\n\n\nZone groups\nLoad a grouping file to see totals per area instead of per zone. Zones missing from the file go into group 9999.",
+    "crumbs": [
+      "Tools",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Example tool</span>"
+    ]
+  },
+  {
+    "objectID": "tools/example-tool.html#reading-the-results",
+    "href": "tools/example-tool.html#reading-the-results",
+    "title": "Example tool",
+    "section": "Reading the results",
+    "text": "Reading the results\nThe Totals tab shows productions, attractions and intrazonal trips per zone or group. The Compare tab shows the difference between two files, with the GEH value for each cell.",
+    "crumbs": [
+      "Tools",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Example tool</span>"
+    ]
+  },
+  {
+    "objectID": "tools/example-tool.html#exporting",
+    "href": "tools/example-tool.html#exporting",
+    "title": "Example tool",
+    "section": "Exporting",
+    "text": "Exporting\nClick Export to save the current table as an Excel file. The cover sheet records which files and settings you used.",
+    "crumbs": [
+      "Tools",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Example tool</span>"
+    ]
+  },
+  {
+    "objectID": "tools/example-tool.html#common-questions",
+    "href": "tools/example-tool.html#common-questions",
+    "title": "Example tool",
+    "section": "Common questions",
+    "text": "Common questions\n\nWhy don’t my totals match OmniTRANS?\n\nCheck that the right time period is selected. The tool shows one period at a time.\n\n\n\n\n\n\n\n\nWarning\n\n\n\nPercentages and differences are recalculated after grouping, never summed. Don’t add them up by hand in Excel.",
+    "crumbs": [
+      "Tools",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Example tool</span>"
+    ]
+  }
+]

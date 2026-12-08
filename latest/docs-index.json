@@ -1,0 +1,12 @@
+{
+  "docs_version": "latest",
+  "generated": "2026-12-08T20:50:55Z",
+  "tools": [
+    {
+      "id": "example-tool",
+      "title": "Example tool",
+      "tool_version": "2.19.0",
+      "page": "tools/example-tool.html"
+    }
+  ]
+}
