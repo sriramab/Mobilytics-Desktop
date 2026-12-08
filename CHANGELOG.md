@@ -1,3 +1,6 @@
+## 2.21.0
+- UI improvements (splash, help, title bar, color)
+
 ## 2.20.0
 - UI Calendar Events
 
