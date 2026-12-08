@@ -1,4 +1,4 @@
-## 2.21.0
+## 2.21.1
 - UI improvements (splash, help, title bar, color)
 
 ## 2.20.0
