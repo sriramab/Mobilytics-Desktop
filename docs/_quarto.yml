@@ -18,6 +18,7 @@ book:
     style: floating
   page-footer:
     left: "Mobilytics Desktop user manual"
+    right: "Built {{< meta built >}} · Doc-id {{< meta doc-id >}}"
 
   # One line per tool page. The order here is the order in the sidebar and the PDF.
   # Name each tool page after the tool's id in tools.js, e.g. tools/stag2.qmd.
@@ -59,6 +60,9 @@ built: "local preview"
 format:
   html:
     theme: [cosmo, brand, styles.scss]   # light only, no dark mode
+    filters: [last-updated.lua]           # "Last updated" per page, from Git
+    language:
+      title-block-modified: "Last updated"
     toc: true
     toc-location: right
     toc-depth: 3
