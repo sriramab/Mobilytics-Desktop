@@ -110,6 +110,8 @@ jobs:
           cp -r docs/_site "pages/$DEST"
           touch pages/.nojekyll
           python3 docs/_scripts/write-versions.py pages
+          # releases built before the menu existed get it added (once)
+          python3 docs/_scripts/add-version-menu.py pages docs/_version-menu.html
           if [ ! -f pages/index.html ]; then
             printf '<!DOCTYPE html><meta charset="utf-8"><meta http-equiv="refresh" content="0; url=latest/"><title>Mobilytics Desktop docs</title><a href="latest/">Mobilytics Desktop docs</a>\n' > pages/index.html
           fi
