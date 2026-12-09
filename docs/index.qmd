@@ -1,5 +1,7 @@
 ---
 title: "Welcome"
+language:
+  title-block-modified: "Documentation updated"
 ---
 
 This is the documentation for the tools in **Mobilytics Desktop**. Each tool has its own chapter in the menu on the left.

@@ -4,6 +4,7 @@ name: Docs
 #   push to docs/** on main  -> /latest/          (doc fixes go live in minutes, no app release)
 #   release published        -> /v<version>/      (frozen copy matching that release)
 #                               + the docs PDF attached to the release
+# Every publish also rewrites /versions.json, the list behind the version menu.
 # Site: https://sriramab.github.io/Mobilytics-Desktop/
 
 on:
@@ -97,7 +98,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           if git ls-remote --exit-code --heads origin gh-pages >/dev/null; then
-            git fetch --depth 1 origin gh-pages
+            git fetch origin gh-pages      # full history: when each version folder appeared
             git worktree add pages FETCH_HEAD
             git -C pages checkout -B gh-pages
           else
@@ -108,6 +109,7 @@ jobs:
           rm -rf "pages/$DEST"
           cp -r docs/_site "pages/$DEST"
           touch pages/.nojekyll
+          python3 docs/_scripts/write-versions.py pages
           if [ ! -f pages/index.html ]; then
             printf '<!DOCTYPE html><meta charset="utf-8"><meta http-equiv="refresh" content="0; url=latest/"><title>Mobilytics Desktop docs</title><a href="latest/">Mobilytics Desktop docs</a>\n' > pages/index.html
           fi

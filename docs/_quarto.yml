@@ -61,6 +61,7 @@ format:
   html:
     theme: [cosmo, brand, styles.scss]   # light only, no dark mode
     filters: [last-updated.lua]           # "Last updated" per page, from Git
+    include-in-header: _version-menu.html # version menu under the title (site only)
     language:
       title-block-modified: "Last updated"
     toc: true

@@ -1,13 +1,16 @@
 #!/usr/bin/env python3
 """Write docs-index.json: which tools have a docs page, and which tool version each page was written for.
 
-The app reads this file to decide which tiles get a "?" button, and whether to show
-"this tool has changed since these docs were written".
+The app reads this file to decide which tiles get a "?" button, whether to show
+"this tool has changed since these docs were written", and whether a newer version
+is online: "updated" is a page's last Git change, "docs_updated" the whole folder's.
 
 Usage: build-docs-index.py <docs-folder> <output-json> <docs-version>
 """
 import json
+import os
 import re
+import subprocess
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
@@ -28,6 +31,21 @@ def read_front_matter(path):
     return values
 
 
+def git_date(path):
+    """Time of the last commit that changed this file, in UTC (2026-12-09T19:40:14Z),
+    or "" outside Git. UTC keeps the strings comparable as plain text."""
+    try:
+        out = subprocess.run(
+            ["git", "log", "-1", "--format=%cd",
+             "--date=format-local:%Y-%m-%dT%H:%M:%SZ", "--", path.name],
+            cwd=path.parent, capture_output=True, text=True, check=True,
+            env={**os.environ, "TZ": "UTC"},
+        ).stdout.strip()
+    except (OSError, subprocess.CalledProcessError):
+        return ""
+    return out
+
+
 def main():
     docs_dir, out_file, version = Path(sys.argv[1]), Path(sys.argv[2]), sys.argv[3]
     tools = []
@@ -43,10 +61,12 @@ def main():
             "title": meta.get("title", page.stem),
             "tool_version": meta.get("tool_version", ""),
             "page": f"tools/{page.stem}.html",
+            "updated": git_date(page),
         })
     out_file.write_text(json.dumps({
         "docs_version": version,
         "generated": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "docs_updated": git_date(docs_dir.resolve()),
         "tools": tools,
     }, indent=2) + "\n", encoding="utf-8")
     print(f"wrote {out_file} with {len(tools)} tool(s)")
