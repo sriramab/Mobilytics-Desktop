@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Example tool – Mobilytics Desktop</title>
+<title>EV Compare – Mobilytics Desktop</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -45,9 +45,9 @@ ul.task-list li input[type="checkbox"] {
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-845c23b38eaddc0f92fda52bfe77a8c8.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-e5481f0b3a850d02d02caebc0969bfec.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-e5481f0b3a850d02d02caebc0969bfec.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-e5481f0b3a850d02d02caebc0969bfec.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-6f5a826e0c69ca1bd9bab34dd9dcb011.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-6f5a826e0c69ca1bd9bab34dd9dcb011.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-6f5a826e0c69ca1bd9bab34dd9dcb011.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -225,7 +225,7 @@ ul.task-list li input[type="checkbox"] {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../tools/example-tool.html">Tools</a></li><li class="breadcrumb-item"><a href="../tools/example-tool.html"><span class="chapter-title">Example tool</span></a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../tools/evCompareMapData.html">Tools</a></li><li class="breadcrumb-item"><a href="../tools/evCompareMapData.html"><span class="chapter-title">EV Compare</span></a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
@@ -270,7 +270,7 @@ ul.task-list li input[type="checkbox"] {
       <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../tools/example-tool.html" class="sidebar-item-text sidebar-link active"><span class="chapter-title">Example tool</span></a>
+  <a href="../tools/evCompareMapData.html" class="sidebar-item-text sidebar-link active"><span class="chapter-title">EV Compare</span></a>
   </div>
 </li>
       </ul>
@@ -288,9 +288,12 @@ ul.task-list li input[type="checkbox"] {
   <li><a href="#what-you-need" id="toc-what-you-need" class="nav-link active" data-scroll-target="#what-you-need">What you need</a></li>
   <li><a href="#loading-your-data" id="toc-loading-your-data" class="nav-link" data-scroll-target="#loading-your-data">Loading your data</a>
   <ul class="collapse">
-  <li><a href="#zone-groups" id="toc-zone-groups" class="nav-link" data-scroll-target="#zone-groups">Zone groups</a></li>
+  <li><a href="#moving-the-maps-together" id="toc-moving-the-maps-together" class="nav-link" data-scroll-target="#moving-the-maps-together">Moving the maps together</a></li>
   </ul></li>
-  <li><a href="#reading-the-results" id="toc-reading-the-results" class="nav-link" data-scroll-target="#reading-the-results">Reading the results</a></li>
+  <li><a href="#reading-the-results" id="toc-reading-the-results" class="nav-link" data-scroll-target="#reading-the-results">Reading the results</a>
+  <ul class="collapse">
+  <li><a href="#points-table" id="toc-points-table" class="nav-link" data-scroll-target="#points-table">Points table</a></li>
+  </ul></li>
   <li><a href="#exporting" id="toc-exporting" class="nav-link" data-scroll-target="#exporting">Exporting</a></li>
   <li><a href="#common-questions" id="toc-common-questions" class="nav-link" data-scroll-target="#common-questions">Common questions</a></li>
   </ul>
@@ -299,9 +302,9 @@ ul.task-list li input[type="checkbox"] {
 <!-- main -->
 <main class="content" id="quarto-document-content">
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../tools/example-tool.html">Tools</a></li><li class="breadcrumb-item"><a href="../tools/example-tool.html"><span class="chapter-title">Example tool</span></a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../tools/evCompareMapData.html">Tools</a></li><li class="breadcrumb-item"><a href="../tools/evCompareMapData.html"><span class="chapter-title">EV Compare</span></a></li></ol></nav>
 <div class="quarto-title">
-<h1 class="title"><span class="chapter-title">Example tool</span></h1>
+<h1 class="title"><span class="chapter-title">EV Compare</span></h1>
 </div>
 
 
@@ -313,7 +316,7 @@ ul.task-list li input[type="checkbox"] {
     <div>
     <div class="quarto-title-meta-heading">Last updated</div>
     <div class="quarto-title-meta-contents">
-      <p class="date-modified">8 December 2026</p>
+      <p class="date-modified">10 December 2026</p>
     </div>
   </div>
     
@@ -324,22 +327,25 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<p><span class="tool-version">Written for tool version 2.19.0</span></p>
-<p>This page shows what a finished tool page looks like. Replace it with your first real tool, starting from <code>tools/_template.qmd</code>.</p>
+<p><span class="tool-version">Written for tool version 2.22.0</span></p>
+<p>EV Compare shows up to four charging point prediction maps side by side, so you can compare scenarios on the same spot. It also lists every predicted point in a table and saves them to Excel.</p>
 <section id="what-you-need" class="level2">
 <h2 class="anchored" data-anchor-id="what-you-need">What you need</h2>
 <ul>
-<li>An OD matrix exported from OmniTRANS, as a semicolon-separated CSV.</li>
-<li>Optionally, a zone grouping file to sum zones into areas.</li>
+<li>One or more prediction maps (<code>.html</code> files) from the analyst, all in one folder on your computer.</li>
+<li>Nothing else. You don’t need the <code>lib</code> folder that sometimes comes with these maps; the tool has its own copy.</li>
 </ul>
 </section>
 <section id="loading-your-data" class="level2">
 <h2 class="anchored" data-anchor-id="loading-your-data">Loading your data</h2>
 <ol type="1">
-<li>Open the tool from the menu.</li>
-<li>Drop the CSV on the window, or click <strong>Open</strong>.</li>
-<li>Check the file summary at the top: number of zones and the matrix total.</li>
+<li>Open <strong>EV Compare</strong> from the menu.</li>
+<li>Click <strong>Open folder…</strong> and choose the folder with the maps. The folder name appears next to the button.</li>
+<li>Choose a map from the dropdown at the top right of the panel.</li>
+<li>To compare, click <strong>Add panel</strong> and choose a map in the new panel. You can have up to four panels.</li>
+<li>Optionally, type a name in the field next to the dropdown, for example <code>Scenario 27 (0.005)</code>. If you leave it empty, the file name is used.</li>
 </ol>
+<p>To remove a panel, click the <strong>×</strong> next to its dropdown. The other panels keep their maps.</p>
 <div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -350,28 +356,90 @@ Tip
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>You can drop several files at once to compare scenarios side by side.</p>
+<p>Give each panel a short name before you export. The name is used in the points table and in the Excel file name, so you can tell the scenarios apart later.</p>
 </div>
 </div>
-<section id="zone-groups" class="level3">
-<h3 class="anchored" data-anchor-id="zone-groups">Zone groups</h3>
-<p>Load a grouping file to see totals per area instead of per zone. Zones missing from the file go into group 9999.</p>
+<section id="moving-the-maps-together" class="level3">
+<h3 class="anchored" data-anchor-id="moving-the-maps-together">Moving the maps together</h3>
+<p>When <strong>Linked</strong> is on (green), moving or zooming one map moves all the others to the same place. Click it to switch to <strong>Unlinked</strong> if you want to look around in one map on its own.</p>
 </section>
 </section>
 <section id="reading-the-results" class="level2">
 <h2 class="anchored" data-anchor-id="reading-the-results">Reading the results</h2>
-<p>The <strong>Totals</strong> tab shows productions, attractions and intrazonal trips per zone or group. The <strong>Compare</strong> tab shows the difference between two files, with the GEH value for each cell.</p>
+<p>Each panel shows the map exactly as the analyst made it, including its title, settings and layer list. Click a point to see its popup.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/evCompare-results.png" class="img-fluid figure-img" style="width:100.0%"></p>
+<figcaption>EV Compare with two panels and the points table</figcaption>
+</figure>
+</div>
+<section id="points-table" class="level3">
+<h3 class="anchored" data-anchor-id="points-table">Points table</h3>
+<p>Click <strong>Points</strong> in the top bar to open the table under the maps. It lists every point that has a popup, from all panels:</p>
+<ul>
+<li><strong>Panel</strong>: the panel letter and name.</li>
+<li><strong>Layer</strong>: the layer the point belongs to, as shown in the map’s layer list.</li>
+<li><strong>Lat</strong> and <strong>Lon</strong>: the location.</li>
+<li><strong>ID</strong>, <strong>Type</strong> and other columns: the fields from the point’s popup.</li>
+</ul>
+<p>Use the dropdowns to show one panel or one layer, and the search box to find an ID or a word from the popup. The number of points shown appears next to the search box.</p>
+<p>Click a row to zoom all maps to that point. A red ring marks it in each panel, so you can see the same location in every scenario.</p>
+<p>Click <strong>Hide</strong> or <strong>Points</strong> again to close the table.</p>
+</section>
 </section>
 <section id="exporting" class="level2">
 <h2 class="anchored" data-anchor-id="exporting">Exporting</h2>
-<p>Click <strong>Export</strong> to save the current table as an Excel file. The cover sheet records which files and settings you used.</p>
+<p>Click <strong>Export to Excel</strong> to save the points of one or more panels.</p>
+<ol type="1">
+<li>Enter a <strong>project name</strong>. A folder with this name is made for the files.</li>
+<li>Tick the panels you want to save. Panels without a map can’t be selected.</li>
+<li>Click <strong>Choose folder and save</strong> and pick where the project folder should go.</li>
+</ol>
+<p>Each panel becomes its own Excel file, named after the panel, for example <code>A - Scenario 27 (0.005).xlsx</code>. Each file contains:</p>
+<ul>
+<li>An <strong>Info</strong> sheet: project name, panel name, source file, export date, and the scenario settings from the map’s title bar (such as <code>jaar_maand</code>, <code>groei_keuze</code> and <code>afstand</code>). It also lists each layer, its sheet name and its number of points.</li>
+<li>One sheet per layer, with <code>lat</code>, <code>lon</code> and the popup fields. The first row repeats the full layer name; the header row stays visible when you scroll and has filters.</li>
+</ul>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Note
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>If the folder dialog doesn’t appear, the tool saves one zip file named after the project instead. Unzip it to get the project folder with the Excel files.</p>
+</div>
+</div>
 </section>
 <section id="common-questions" class="level2">
 <h2 class="anchored" data-anchor-id="common-questions">Common questions</h2>
 <dl>
-<dt><strong>Why don’t my totals match OmniTRANS?</strong></dt>
+<dt><strong>Why does the map stay blank?</strong></dt>
 <dd>
-Check that the right time period is selected. The tool shows one period at a time.
+The map may use a library version the tool doesn’t have yet. Send the file to the developer so it can be added.
+</dd>
+<dt><strong>Why is the background grey without streets?</strong></dt>
+<dd>
+The background map comes from the internet. Check your connection; the points still show without it.
+</dd>
+<dt><strong>Why are some points missing from the table?</strong></dt>
+<dd>
+Only points with a popup are listed. Text labels on the map, such as the red numbers, have no popup and are left out.
+</dd>
+<dt><strong>Why is a sheet name shorter than the layer name?</strong></dt>
+<dd>
+Excel allows at most 31 characters in a sheet name and no brackets. The full layer name is in the first row of the sheet and on the Info sheet.
+</dd>
+<dt><strong>Why is all the popup text in one column?</strong></dt>
+<dd>
+The tool splits popups into columns using their bold labels, such as <strong>ID:</strong> and <strong>Type:</strong>. If a map’s popups have no labels, the text goes into one <code>popup</code> column.
+</dd>
+<dt><strong>What happens if I export to the same project folder again?</strong></dt>
+<dd>
+Files with the same name are replaced. Give the panels different names, or use a new project name, to keep earlier exports.
 </dd>
 </dl>
 <div class="callout callout-style-default callout-warning callout-titled">
@@ -384,7 +452,7 @@ Warning
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Percentages and differences are recalculated after grouping, never summed. Don’t add them up by hand in Excel.</p>
+<p>A point can appear in more than one layer. In the example maps, the 27 new charging points are also part of the 298-point layer. Don’t add up the sheets to count points, or those points are counted twice.</p>
 </div>
 </div>
 
@@ -811,7 +879,7 @@ Warning
       &nbsp;
     </div>
     <div class="nav-footer-right">
-<p>Built 9 December 2026 · Doc-id 7211ab3</p>
+<p>Built 10 December 2026 · Doc-id c0bcbb5</p>
 </div>
   </div>
 </footer>
