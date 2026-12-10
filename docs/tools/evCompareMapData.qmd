@@ -1,0 +1,96 @@
+---
+title: "EV Compare"
+tool_id: evCompareMapData
+tool_version: 2.22.0
+---
+
+::: {.content-visible when-format="html"}
+[Written for tool version {{< meta tool_version >}}]{.tool-version}
+:::
+
+EV Compare shows up to four charging point prediction maps side by side, so you can compare scenarios on the same spot. It also lists every predicted point in a table and saves them to Excel.
+
+## What you need
+
+- One or more prediction maps (`.html` files) from the analyst, all in one folder on your computer.
+- Nothing else. You don't need the `lib` folder that sometimes comes with these maps; the tool has its own copy.
+
+## Loading your data
+
+1. Open **EV Compare** from the menu.
+2. Click **Open folder…** and choose the folder with the maps. The folder name appears next to the button.
+3. Choose a map from the dropdown at the top right of the panel.
+4. To compare, click **Add panel** and choose a map in the new panel. You can have up to four panels.
+5. Optionally, type a name in the field next to the dropdown, for example `Scenario 27 (0.005)`. If you leave it empty, the file name is used.
+
+To remove a panel, click the **×** next to its dropdown. The other panels keep their maps.
+
+::: {.callout-tip}
+Give each panel a short name before you export. The name is used in the points table and in the Excel file name, so you can tell the scenarios apart later.
+:::
+
+### Moving the maps together
+
+When **Linked** is on (green), moving or zooming one map moves all the others to the same place. Click it to switch to **Unlinked** if you want to look around in one map on its own.
+
+## Reading the results
+
+Each panel shows the map exactly as the analyst made it, including its title, settings and layer list. Click a point to see its popup.
+
+![EV Compare with two panels and the points table](images/evCompare-results.png){width=100%}
+
+### Points table
+
+Click **Points** in the top bar to open the table under the maps. It lists every point that has a popup, from all panels:
+
+- **Panel**: the panel letter and name.
+- **Layer**: the layer the point belongs to, as shown in the map's layer list.
+- **Lat** and **Lon**: the location.
+- **ID**, **Type** and other columns: the fields from the point's popup.
+
+Use the dropdowns to show one panel or one layer, and the search box to find an ID or a word from the popup. The number of points shown appears next to the search box.
+
+Click a row to zoom all maps to that point. A red ring marks it in each panel, so you can see the same location in every scenario.
+
+Click **Hide** or **Points** again to close the table.
+
+## Exporting
+
+Click **Export to Excel** to save the points of one or more panels.
+
+1. Enter a **project name**. A folder with this name is made for the files.
+2. Tick the panels you want to save. Panels without a map can't be selected.
+3. Click **Choose folder and save** and pick where the project folder should go.
+
+Each panel becomes its own Excel file, named after the panel, for example `A - Scenario 27 (0.005).xlsx`. Each file contains:
+
+- An **Info** sheet: project name, panel name, source file, export date, and the scenario settings from the map's title bar (such as `jaar_maand`, `groei_keuze` and `afstand`). It also lists each layer, its sheet name and its number of points.
+- One sheet per layer, with `lat`, `lon` and the popup fields. The first row repeats the full layer name; the header row stays visible when you scroll and has filters.
+
+::: {.callout-note}
+If the folder dialog doesn't appear, the tool saves one zip file named after the project instead. Unzip it to get the project folder with the Excel files.
+:::
+
+## Common questions
+
+**Why does the map stay blank?**
+: The map may use a library version the tool doesn't have yet. Send the file to the developer so it can be added.
+
+**Why is the background grey without streets?**
+: The background map comes from the internet. Check your connection; the points still show without it.
+
+**Why are some points missing from the table?**
+: Only points with a popup are listed. Text labels on the map, such as the red numbers, have no popup and are left out.
+
+**Why is a sheet name shorter than the layer name?**
+: Excel allows at most 31 characters in a sheet name and no brackets. The full layer name is in the first row of the sheet and on the Info sheet.
+
+**Why is all the popup text in one column?**
+: The tool splits popups into columns using their bold labels, such as **ID:** and **Type:**. If a map's popups have no labels, the text goes into one `popup` column.
+
+**What happens if I export to the same project folder again?**
+: Files with the same name are replaced. Give the panels different names, or use a new project name, to keep earlier exports.
+
+::: {.callout-warning}
+A point can appear in more than one layer. In the example maps, the 27 new charging points are also part of the 298-point layer. Don't add up the sheets to count points, or those points are counted twice.
+:::
