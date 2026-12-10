@@ -1,3 +1,6 @@
+## 2.22.0
+- EV Predictions - Data Downloader
+
 ## 2.21.1
 - UI improvements (splash, help, title bar, color)
 
