@@ -1,4 +1,4 @@
-## 2.22.1
+## 2.22.2
 - EV Predictions - Data Downloader
 
 ## 2.21.1
