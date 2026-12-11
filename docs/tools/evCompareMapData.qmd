@@ -1,8 +1,9 @@
 ---
 title: "EV Compare"
 tool_id: evCompareMapData
-tool_version: 2.22.0
+tool_version: 2.22.2
 ---
+
 
 ::: {.content-visible when-format="html"}
 [Written for tool version {{< meta tool_version >}}]{.tool-version}
@@ -12,18 +13,36 @@ EV Compare shows up to four charging point prediction maps side by side, so you 
 
 ## What you need
 
-- One or more prediction maps (`.html` files) from the analyst, all in one folder on your computer.
+- One or more prediction maps (`.html` files) from the analyst, saved on your computer. They can be in one folder or spread over several folders.
 - Nothing else. You don't need the `lib` folder that sometimes comes with these maps; the tool has its own copy.
 
 ## Loading your data
 
 1. Open **EV Compare** from the menu.
-2. Click **Open folder…** and choose the folder with the maps. The folder name appears next to the button.
-3. Choose a map from the dropdown at the top right of the panel.
-4. To compare, click **Add panel** and choose a map in the new panel. You can have up to four panels.
-5. Optionally, type a name in the field next to the dropdown, for example `Scenario 27 (0.005)`. If you leave it empty, the file name is used.
+2. Click **Open folder…** and choose the folder with the maps. This is the **main folder**: every panel lists the maps in it. Its name appears next to the button, as **Main: …**.
+3. Choose a map from the file dropdown in the bar above the panel.
+4. To compare, click **Add panel** and choose a map in the new panel. You can have up to four panels. A new panel uses the main folder.
+5. Optionally, type a name in the name field in the panel bar, for example `Scenario 27 (0.005)`. If you leave it empty, the file name is used.
 
-To remove a panel, click the **×** next to its dropdown. The other panels keep their maps.
+Each panel has a bar above its map with, from left to right: the panel letter, the name field, the folder button, the file dropdown and **×**. The bar never covers the map, so the map's own title and settings stay visible.
+
+To remove a panel, click the **×** at the right end of its bar. The other panels keep their maps.
+
+### A different folder for one panel
+
+If a map you want to compare is in another folder, give that panel its own folder:
+
+1. Click the folder button (the small folder icon) in the panel's bar.
+2. Choose the folder with that map.
+3. Choose the map from the panel's file dropdown.
+
+The folder button turns amber and shows the folder's name. That panel now lists the maps in its own folder; the other panels still use the main folder. Hover over the folder button to see which folder a panel uses.
+
+To make the panel use the main folder again, click the **×** on its amber folder button.
+
+::: {.callout-note}
+Choosing a new main folder with **Open folder…** clears the maps in the panels that use the main folder. Panels with their own folder keep their folder and their map.
+:::
 
 ::: {.callout-tip}
 Give each panel a short name before you export. The name is used in the points table and in the Excel file name, so you can tell the scenarios apart later.
@@ -54,6 +73,12 @@ Click a row to zoom all maps to that point. A red ring marks it in each panel, s
 
 Click **Hide** or **Points** again to close the table.
 
+#### Table in its own window
+
+Click **Pop out** in the table bar to open the table in its own window, for example on a second screen. Filters, search and clicking a row to zoom work the same there, and the table updates when you change a map or a panel name. While the table is in its own window, the maps use the full height.
+
+To bring the table back under the maps, click **Put back** or close its window.
+
 ## Exporting
 
 Click **Export to Excel** to save the points of one or more panels.
@@ -64,7 +89,7 @@ Click **Export to Excel** to save the points of one or more panels.
 
 Each panel becomes its own Excel file, named after the panel, for example `A - Scenario 27 (0.005).xlsx`. Each file contains:
 
-- An **Info** sheet: project name, panel name, source file, export date, and the scenario settings from the map's title bar (such as `jaar_maand`, `groei_keuze` and `afstand`). It also lists each layer, its sheet name and its number of points.
+- An **Info** sheet: project name, panel name, the folder and file the map came from, export date, and the scenario settings from the map's title bar (such as `jaar_maand`, `groei_keuze` and `afstand`). It also lists each layer, its sheet name and its number of points.
 - One sheet per layer, with `lat`, `lon` and the popup fields. The first row repeats the full layer name; the header row stays visible when you scroll and has filters.
 
 ::: {.callout-note}
@@ -75,6 +100,9 @@ If the folder dialog doesn't appear, the tool saves one zip file named after the
 
 **Why does the map stay blank?**
 : The map may use a library version the tool doesn't have yet. Send the file to the developer so it can be added.
+
+**Why is my map missing from a panel's dropdown?**
+: The panel lists only the maps in its folder, not in subfolders. Check whether the panel uses the main folder or its own folder (hover over its folder button), and choose the folder the map is in.
 
 **Why is the background grey without streets?**
 : The background map comes from the internet. Check your connection; the points still show without it.
