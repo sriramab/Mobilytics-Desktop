@@ -45,9 +45,9 @@ ul.task-list li input[type="checkbox"] {
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-845c23b38eaddc0f92fda52bfe77a8c8.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-6f5a826e0c69ca1bd9bab34dd9dcb011.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-6f5a826e0c69ca1bd9bab34dd9dcb011.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-6f5a826e0c69ca1bd9bab34dd9dcb011.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-e5481f0b3a850d02d02caebc0969bfec.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-e5481f0b3a850d02d02caebc0969bfec.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-e5481f0b3a850d02d02caebc0969bfec.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -288,6 +288,7 @@ ul.task-list li input[type="checkbox"] {
   <li><a href="#what-you-need" id="toc-what-you-need" class="nav-link active" data-scroll-target="#what-you-need">What you need</a></li>
   <li><a href="#loading-your-data" id="toc-loading-your-data" class="nav-link" data-scroll-target="#loading-your-data">Loading your data</a>
   <ul class="collapse">
+  <li><a href="#a-different-folder-for-one-panel" id="toc-a-different-folder-for-one-panel" class="nav-link" data-scroll-target="#a-different-folder-for-one-panel">A different folder for one panel</a></li>
   <li><a href="#moving-the-maps-together" id="toc-moving-the-maps-together" class="nav-link" data-scroll-target="#moving-the-maps-together">Moving the maps together</a></li>
   </ul></li>
   <li><a href="#reading-the-results" id="toc-reading-the-results" class="nav-link" data-scroll-target="#reading-the-results">Reading the results</a>
@@ -316,7 +317,7 @@ ul.task-list li input[type="checkbox"] {
     <div>
     <div class="quarto-title-meta-heading">Last updated</div>
     <div class="quarto-title-meta-contents">
-      <p class="date-modified">10 December 2026</p>
+      <p class="date-modified">11 December 2026</p>
     </div>
   </div>
     
@@ -327,12 +328,12 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<p><span class="tool-version">Written for tool version 2.22.0</span></p>
+<p><span class="tool-version">Written for tool version 2.22.2</span></p>
 <p>EV Compare shows up to four charging point prediction maps side by side, so you can compare scenarios on the same spot. It also lists every predicted point in a table and saves them to Excel.</p>
 <section id="what-you-need" class="level2">
 <h2 class="anchored" data-anchor-id="what-you-need">What you need</h2>
 <ul>
-<li>One or more prediction maps (<code>.html</code> files) from the analyst, all in one folder on your computer.</li>
+<li>One or more prediction maps (<code>.html</code> files) from the analyst, saved on your computer. They can be in one folder or spread over several folders.</li>
 <li>Nothing else. You don’t need the <code>lib</code> folder that sometimes comes with these maps; the tool has its own copy.</li>
 </ul>
 </section>
@@ -340,12 +341,36 @@ ul.task-list li input[type="checkbox"] {
 <h2 class="anchored" data-anchor-id="loading-your-data">Loading your data</h2>
 <ol type="1">
 <li>Open <strong>EV Compare</strong> from the menu.</li>
-<li>Click <strong>Open folder…</strong> and choose the folder with the maps. The folder name appears next to the button.</li>
-<li>Choose a map from the dropdown at the top right of the panel.</li>
-<li>To compare, click <strong>Add panel</strong> and choose a map in the new panel. You can have up to four panels.</li>
-<li>Optionally, type a name in the field next to the dropdown, for example <code>Scenario 27 (0.005)</code>. If you leave it empty, the file name is used.</li>
+<li>Click <strong>Open folder…</strong> and choose the folder with the maps. This is the <strong>main folder</strong>: every panel lists the maps in it. Its name appears next to the button, as <strong>Main: …</strong>.</li>
+<li>Choose a map from the file dropdown in the bar above the panel.</li>
+<li>To compare, click <strong>Add panel</strong> and choose a map in the new panel. You can have up to four panels. A new panel uses the main folder.</li>
+<li>Optionally, type a name in the name field in the panel bar, for example <code>Scenario 27 (0.005)</code>. If you leave it empty, the file name is used.</li>
 </ol>
-<p>To remove a panel, click the <strong>×</strong> next to its dropdown. The other panels keep their maps.</p>
+<p>Each panel has a bar above its map with, from left to right: the panel letter, the name field, the folder button, the file dropdown and <strong>×</strong>. The bar never covers the map, so the map’s own title and settings stay visible.</p>
+<p>To remove a panel, click the <strong>×</strong> at the right end of its bar. The other panels keep their maps.</p>
+<section id="a-different-folder-for-one-panel" class="level3">
+<h3 class="anchored" data-anchor-id="a-different-folder-for-one-panel">A different folder for one panel</h3>
+<p>If a map you want to compare is in another folder, give that panel its own folder:</p>
+<ol type="1">
+<li>Click the folder button (the small folder icon) in the panel’s bar.</li>
+<li>Choose the folder with that map.</li>
+<li>Choose the map from the panel’s file dropdown.</li>
+</ol>
+<p>The folder button turns amber and shows the folder’s name. That panel now lists the maps in its own folder; the other panels still use the main folder. Hover over the folder button to see which folder a panel uses.</p>
+<p>To make the panel use the main folder again, click the <strong>×</strong> on its amber folder button.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Note
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Choosing a new main folder with <strong>Open folder…</strong> clears the maps in the panels that use the main folder. Panels with their own folder keep their folder and their map.</p>
+</div>
+</div>
 <div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -359,6 +384,7 @@ Tip
 <p>Give each panel a short name before you export. The name is used in the points table and in the Excel file name, so you can tell the scenarios apart later.</p>
 </div>
 </div>
+</section>
 <section id="moving-the-maps-together" class="level3">
 <h3 class="anchored" data-anchor-id="moving-the-maps-together">Moving the maps together</h3>
 <p>When <strong>Linked</strong> is on (green), moving or zooming one map moves all the others to the same place. Click it to switch to <strong>Unlinked</strong> if you want to look around in one map on its own.</p>
@@ -385,6 +411,11 @@ Tip
 <p>Use the dropdowns to show one panel or one layer, and the search box to find an ID or a word from the popup. The number of points shown appears next to the search box.</p>
 <p>Click a row to zoom all maps to that point. A red ring marks it in each panel, so you can see the same location in every scenario.</p>
 <p>Click <strong>Hide</strong> or <strong>Points</strong> again to close the table.</p>
+<section id="table-in-its-own-window" class="level4">
+<h4 class="anchored" data-anchor-id="table-in-its-own-window">Table in its own window</h4>
+<p>Click <strong>Pop out</strong> in the table bar to open the table in its own window, for example on a second screen. Filters, search and clicking a row to zoom work the same there, and the table updates when you change a map or a panel name. While the table is in its own window, the maps use the full height.</p>
+<p>To bring the table back under the maps, click <strong>Put back</strong> or close its window.</p>
+</section>
 </section>
 </section>
 <section id="exporting" class="level2">
@@ -397,7 +428,7 @@ Tip
 </ol>
 <p>Each panel becomes its own Excel file, named after the panel, for example <code>A - Scenario 27 (0.005).xlsx</code>. Each file contains:</p>
 <ul>
-<li>An <strong>Info</strong> sheet: project name, panel name, source file, export date, and the scenario settings from the map’s title bar (such as <code>jaar_maand</code>, <code>groei_keuze</code> and <code>afstand</code>). It also lists each layer, its sheet name and its number of points.</li>
+<li>An <strong>Info</strong> sheet: project name, panel name, the folder and file the map came from, export date, and the scenario settings from the map’s title bar (such as <code>jaar_maand</code>, <code>groei_keuze</code> and <code>afstand</code>). It also lists each layer, its sheet name and its number of points.</li>
 <li>One sheet per layer, with <code>lat</code>, <code>lon</code> and the popup fields. The first row repeats the full layer name; the header row stays visible when you scroll and has filters.</li>
 </ul>
 <div class="callout callout-style-default callout-note callout-titled">
@@ -420,6 +451,10 @@ Note
 <dt><strong>Why does the map stay blank?</strong></dt>
 <dd>
 The map may use a library version the tool doesn’t have yet. Send the file to the developer so it can be added.
+</dd>
+<dt><strong>Why is my map missing from a panel’s dropdown?</strong></dt>
+<dd>
+The panel lists only the maps in its folder, not in subfolders. Check whether the panel uses the main folder or its own folder (hover over its folder button), and choose the folder the map is in.
 </dd>
 <dt><strong>Why is the background grey without streets?</strong></dt>
 <dd>
@@ -879,7 +914,7 @@ Warning
       &nbsp;
     </div>
     <div class="nav-footer-right">
-<p>Built 10 December 2026 · Doc-id c0bcbb5</p>
+<p>Built 11 December 2026 · Doc-id ad813d3</p>
 </div>
   </div>
 </footer>
