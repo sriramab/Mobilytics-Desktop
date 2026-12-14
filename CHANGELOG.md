@@ -1,4 +1,4 @@
-## 2.22.3
+## 2.22.4
 - STAG gets VMRDH - v400 label
 
 ## 2.22.2
