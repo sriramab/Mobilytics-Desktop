@@ -1,3 +1,6 @@
+## 2.22.3
+- STAG gets VMRDH - v400 label
+
 ## 2.22.2
 - EV Predictions - Data Downloader
 
